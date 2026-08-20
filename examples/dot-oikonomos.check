@@ -1,0 +1,37 @@
+#!/bin/sh
+# dot-oikonomos.check — sample oikonomos v0.2 quality hook.
+# Install: copy to <repo>/.oikonomos/check and chmod +x it.
+#
+# oikonomos runs it on the manager's next user turn after edits. Contract:
+#   cwd          = the repo root (where .oikonomos/ lives)
+#   EDITED_FILES = space-separated edited paths
+#   timeout      = 120s; combined output is trimmed to 2000 chars and shown
+#                  to the manager as QUALITY (.oikonomos/check, exit N) —
+#                  any exit code is reported as information, never fatal.
+
+set -u
+
+if [ -z "${EDITED_FILES:-}" ]; then
+  echo "oikonomos check: no edited files — nothing to do"
+  exit 0
+fi
+
+ts_files=""
+for f in $EDITED_FILES; do
+  case "$f" in
+    *.ts|*.tsx) ts_files="$ts_files $f" ;;
+  esac
+done
+
+echo "oikonomos check: edited:$EDITED_FILES"
+
+if [ -z "$ts_files" ]; then
+  echo "oikonomos check: no .ts/.tsx files — nothing to lint"
+elif [ -x node_modules/.bin/prettier ]; then
+  echo "oikonomos check: prettier --check$ts_files"
+  # exit code = prettier's, so unformatted files report a failed check
+  exec node_modules/.bin/prettier --check $ts_files
+else
+  echo "oikonomos check: prettier not installed — skipped$ts_files"
+fi
+exit 0

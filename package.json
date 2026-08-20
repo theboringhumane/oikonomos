@@ -1,6 +1,6 @@
 {
   "name": "@lynxlabs/oikonomos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The manager protocol for opencode — turns your primary agent into a manager that decomposes work, dispatches parallel sub-agents, demands proof-of-work, and reports in verifiable markdown.",
   "keywords": [
     "opencode",
@@ -29,7 +29,8 @@
     "src",
     "protocol",
     "agents",
-    "docs"
+    "docs",
+    "examples"
   ],
   "peerDependencies": {
     "@opencode-ai/plugin": ">=1.0.0"

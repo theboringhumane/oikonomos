@@ -76,12 +76,11 @@ starts being evidence-based. A brief shape that failed twice gets rewritten
 before it is sent a third time.
 
 **Reviewer — Dikastes (δικαστής, "juror"). v0.2 as code, staffed at v1.0.**
-v0.2 ships the function as a validator: structured checking of every return
-against the contract — do the FILES exist and differ? does VERIFY carry real
-pasted output? is PROOF present when an artifact was requested? Invalid returns
-bounce back to the worker with the failing fields named. At v1.0 the seat is
-staffed: a dedicated reviewer reads diffs before they merge into the Manager
-Report.
+v0.2 ships the function as a validator: every developer/general return is
+checked against the contract's five sections, and an invalid return bounces
+back to the manager's next turn as an injected correction with the failing
+fields named — it is not accepted as done. At v1.0 the seat is staffed: a
+dedicated reviewer reads diffs before they merge into the Manager Report.
 
 **Runner — Hemerodromos (ἡμεροδρόμος, "day-runner", the courier). v0.3.**
 Executes long test suites off the manager's critical path. A nine-minute suite
@@ -165,7 +164,7 @@ prompt-weighted, not validated. That gap is the entire point of the roadmap.
 | Version | Floor                    | Status     | One line                                              |
 |---------|--------------------------|------------|-------------------------------------------------------|
 | v0.1    | Manager protocol + hooks | **SHIPPED**| The manager manages; workers sign the contract.       |
-| v0.2    | Proof enforcement        | DESIGNED   | Returns are validated in code, not trusted in prose.  |
+| v0.2    | Proof enforcement        | **SHIPPED**| Returns are validated in code, not trusted in prose.  |
 | v0.3    | HR layer                 | DESIGNED   | Performance memory feeds who gets which brief.        |
 | v0.4    | Org charts               | DESIGNED   | Managers dispatch managers; departments have names.   |
 | v1.0    | The full office          | DESIGNED   | Every seat staffed; the org is config.                |
@@ -178,15 +177,24 @@ of the developer agent; the Manager Report format including "Final render".
 **Not in it:** any programmatic validation, HR memory, multiple managers. If it
 isn't in the bullets above, it isn't in the release.
 
-### v0.2 — Proof enforcement — DESIGNED
+### v0.2 — Proof enforcement — SHIPPED
 
-**Exists today:** the contract schema is fixed (DONE / FILES / VERIFY / PROOF /
-ISSUES), so there is something to validate against.
-**Designed, not built:** a validator that rejects a return whose FILES paths
-don't exist or weren't modified, whose VERIFY carries no pasted output, whose
-PROOF is missing when an artifact was requested. Rejections name the failing
-fields and bounce the brief back to the worker. Until that code runs, v0.2 stays
-DESIGNED — "the schema exists" is not enforcement.
+**Exists today:** the contract schema (DONE / FILES / VERIFY / PROOF / ISSUES)
+*and* the Dikastes validator that checks it in code. Every `developer`/`general`
+task return is validated on `tool.execute.after`; a heading that is missing —
+or a VERIFY / PROOF body under 30 non-whitespace characters — bounces the
+return back into the manager's next turn via an injected correction naming the
+failing fields and ordering a `task_id` resume (each tool `callID` bounces at
+most once; it was not accepted as done). A per-repo quality hook (an executable
+`.oikonomos/check` run on the manager's next user turn after edits with
+`EDITED_FILES`, any exit code reported as information rather than fatal) and
+the plugin-init health line ship on the same floor.
+**Still designed, not built:** semantic validation — do the FILES paths exist
+and differ, does VERIFY carry *real* pasted output, was a requested artifact
+actually rendered. The v0.2 gate checks presence and non-emptiness of the five
+sections; it does not grade their bodies. And Dikastes as a staffed reviewer
+seat reading diffs before they merge stays a v1.0 claim — this floor ships the
+function, not the desk.
 
 ### v0.3 — The HR layer — DESIGNED
 
