@@ -1,0 +1,37 @@
+{
+  "name": "@lynxlabs/oikonomos",
+  "version": "0.1.0",
+  "description": "The manager protocol for opencode — turns your primary agent into a manager that decomposes work, dispatches parallel sub-agents, demands proof-of-work, and reports in verifiable markdown.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "multi-agent",
+    "orchestration",
+    "agent-manager",
+    "lynxlabs"
+  ],
+  "license": "MIT",
+  "author": "Lynxlabs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lynxlabs/oikonomos.git"
+  },
+  "homepage": "https://github.com/lynxlabs/oikonomos",
+  "bugs": "https://github.com/lynxlabs/oikonomos/issues",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol.md": "./protocol/manager-protocol.md",
+    "./developer.md": "./agents/developer.md"
+  },
+  "files": [
+    "src",
+    "protocol",
+    "agents",
+    "docs"
+  ],
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  }
+}
