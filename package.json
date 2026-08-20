@@ -14,10 +14,10 @@
   "author": "Lynxlabs",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lynxlabs/oikonomos.git"
+    "url": "https://github.com/theboringhumane/oikonomos.git"
   },
-  "homepage": "https://github.com/lynxlabs/oikonomos",
-  "bugs": "https://github.com/lynxlabs/oikonomos/issues",
+  "homepage": "https://github.com/theboringhumane/oikonomos",
+  "bugs": "https://github.com/theboringhumane/oikonomos/issues",
   "type": "module",
   "main": "src/index.ts",
   "exports": {
